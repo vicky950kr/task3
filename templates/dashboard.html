@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <h1>Restaurant Management System</h1>
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}<p style="color:blue;">{{ messages[0] }}</p>{% endif %}
+    {% endwith %}
+
+    <h3>Menu & Order</h3>
+    <ul>
+    {% for item in menu %}
+        <li>{{ item.name }} - ₹{{ item.price }} 
+            <form action="/place_order" method="POST" style="display:inline;">
+                <input type="hidden" name="item_id" value="{{ item.id }}">
+                <button type="submit">Order Now</button>
+            </form>
+        </li>
+    {% endfor %}
+    </ul>
+
+    <h3>Tables & Reservations</h3>
+    {% for t in tables %}
+        <p>Table {{ t.number }} - {% if t.is_available %} Available {% else %} Reserved {% endif %}
+        {% if t.is_available %}
+            <form action="/reserve_table" method="POST" style="display:inline;">
+                <input type="hidden" name="table_id" value="{{ t.id }}">
+                <button type="submit">Reserve</button>
+            </form>
+        {% endif %}</p>
+    {% endfor %}
+
+    <h3>Inventory Status</h3>
+    {% for i in inventory %}
+        <p>{{ i.item_name }}: {{ i.quantity }} left</p>
+    {% endfor %}
+</body>
+</html>
